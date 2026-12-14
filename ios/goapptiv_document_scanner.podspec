@@ -13,12 +13,16 @@ A new flutter plugin project.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Goapptiv' => 'BiswajitP' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  # Shared with the Swift package in goapptiv_document_scanner/.
+  s.source_files = 'goapptiv_document_scanner/Sources/goapptiv_document_scanner/**/*.swift'
+  s.resource_bundles = {
+    'goapptiv_document_scanner_privacy' => ['goapptiv_document_scanner/Sources/goapptiv_document_scanner/PrivacyInfo.xcprivacy']
+  }
   s.dependency 'Flutter'
-  s.dependency 'WeScan'
+  s.frameworks = 'AVFoundation', 'Vision', 'CoreImage'
 
   # Flutter.framework does not contain a i386 slice.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   s.swift_version = '5.0'
-  s.ios.deployment_target = '10.0'
+  s.ios.deployment_target = '15.0'
 end
